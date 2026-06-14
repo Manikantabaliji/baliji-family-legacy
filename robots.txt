@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://manikantabaliji.github.io/baliji-family-legacy/sitemap.xml
