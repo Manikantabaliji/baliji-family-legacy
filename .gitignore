@@ -8,3 +8,6 @@ npm-debug.log*
 .env*
 .vercel
 next-env.d.ts
+
+# Workflow file not pushed (token lacks 'workflow' scope); deploying via gh-pages branch
+.github/workflows/
