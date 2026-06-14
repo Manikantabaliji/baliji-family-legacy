@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --green-deep: #1b5e20;
+  --gold: #d4af37;
+  --cream: #fff8e7;
+  --ink: #1e293b;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Telugu typography — applied when the language is switched to Telugu */
+html[lang="te"] body,
+html[lang="te"] .font-sans {
+  font-family: var(--font-telugu-sans), var(--font-inter), system-ui, sans-serif;
+}
+html[lang="te"] .font-serif {
+  font-family: var(--font-telugu-serif), var(--font-playfair), Georgia, serif;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* Elegant custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0d2e12;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d4af37, #1b5e20);
+  border-radius: 10px;
+}
+::selection {
+  background: rgba(212, 175, 55, 0.4);
+  color: #0d2e12;
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  .glass-light {
+    background: rgba(255, 248, 231, 0.7);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+  }
+  .glass-dark {
+    background: rgba(13, 46, 18, 0.55);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+  }
+
+  .gold-text {
+    background: linear-gradient(
+      90deg,
+      #b8902c 0%,
+      #f0dda0 25%,
+      #d4af37 50%,
+      #f0dda0 75%,
+      #b8902c 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 5s linear infinite;
+  }
+
+  .gold-border {
+    border-image: linear-gradient(90deg, transparent, #d4af37, transparent) 1;
+  }
+
+  .section-pad {
+    @apply px-6 py-24 sm:px-10 md:px-16 lg:px-24;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .divider-gold {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  }
+  .bg-grain {
+    background-image: radial-gradient(
+      rgba(212, 175, 55, 0.08) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
